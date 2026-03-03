@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CustomUnder50 | Shop</title>
+    <style>
+        /* --- PINK & GREEN THEME --- */
+        :root {
+            /* Primary: Forest Green (Buttons, Links, Logos) */
+            --primary: #2E8B57;  
+            --primary-hover: #1e5c39;
+            
+            /* Accents: Soft Pink */
+            --accent-pink: #FFB6C1; 
+            
+            /* Background: Very pale pink */
+            --bg-page: #FFF0F5; 
+            
+            --white: #fff;
+            --dark: #333;
+            --text-gray: #666;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            margin: 0; 
+            background-color: var(--bg-page); 
+            color: var(--dark); 
+        }
+        
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        a:hover { color: var(--primary); }
+        
+        /* Navbar */
+        .navbar { 
+            background: var(--white); 
+            padding: 15px 5%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            border-bottom: 3px solid var(--accent-pink);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .logo { font-size: 26px; font-weight: bold; color: var(--primary); letter-spacing: 1px; }
+        
+        .nav-links { display: flex; align-items: center; gap: 20px; }
+        .nav-links a { font-weight: 500; color: var(--dark); }
+        .nav-links a:hover { color: var(--primary); }
+        
+        .btn-login { 
+            border: 2px solid var(--primary); 
+            color: var(--primary) !important;
+            padding: 5px 15px; 
+            border-radius: 20px; 
+            font-weight: bold;
+        }
+        .btn-login:hover {
+            background: var(--primary);
+            color: white !important;
+        }
+
+        /* Admin Badge Style */
+        .admin-link {
+            background-color: var(--primary);
+            color: white !important;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        /* Alerts */
+        .flash-messages { text-align: center; padding: 10px; background: #ffe6e6; color: red; }
+        .flash-messages.success { background: #e6fffa; color: green; }
+
+        /* Container */
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+
+        /* Forms & Cards General Styles */
+        .auth-box { 
+            background: var(--white); 
+            max-width: 400px; 
+            margin: 50px auto; 
+            padding: 40px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+            border-top: 5px solid var(--accent-pink);
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: bold; color: var(--dark); }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; }
+        .form-group input:focus { outline: none; border-color: var(--primary); }
+
+        /* Standard Buttons */
+        .btn-submit { 
+            width: 100%; 
+            background: var(--primary); 
+            color: var(--white); 
+            border: none; 
+            padding: 14px; 
+            font-size: 16px; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s; 
+            box-shadow: 0 4px 6px rgba(46, 139, 87, 0.2);
+        }
+        .btn-submit:hover { 
+            background: var(--primary-hover); 
+            transform: translateY(-2px);
+        }
+
+        /* Utility */
+        .text-center { text-align: center; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">CustomUnder50</a>
+        <div class="nav-links">
+            
+            {% if session.get('user') %}
+                
+                {% if session.get('is_admin') %}
+                    <a href="/admin" class="admin-link">🔒 Admin Panel</a>
+                {% endif %}
+
+                <span style="color: var(--text-gray)">Hi, {{ session.get('user') }}</span>
+                <a href="/logout" style="color: red; font-size: 0.9em;">(Logout)</a>
+            
+            {% else %}
+                <a href="/login" class="btn-login">Login / Signup</a>
+            {% endif %}
+            
+            <a href="#">🛒 Cart</a>
+        </div>
+    </nav>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-messages {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    /* Grid Layout for Products */
+    .product-grid { 
+        display: grid; 
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); 
+        gap: 25px; 
+        padding-bottom: 50px;
+    }
+    
+    /* Individual Card Style */
+    .product-card { 
+        background: var(--white); 
+        border-radius: 15px; /* Softer card corners */
+        overflow: hidden; 
+        transition: transform 0.3s, box-shadow 0.3s; 
+        cursor: pointer; 
+        border: 1px solid rgba(0,0,0,0.05); /* Subtle border */
+    }
+    
+    .product-card:hover { 
+        transform: translateY(-5px); 
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1); 
+        border-color: var(--accent-pink); /* Pink border on hover */
+    }
+    
+    .p-img { 
+        width: 100%; 
+        height: 250px; 
+        object-fit: cover; 
+        background: #f9f9f9; 
+        border-bottom: 3px solid var(--bg-page);
+    }
+    
+    .p-details { 
+        padding: 20px; 
+        text-align: center; /* Centers text inside the card */
+    }
+    
+    .p-price { 
+        color: var(--primary); 
+        font-size: 20px; 
+        font-weight: bold; 
+    }
+    
+    .p-name { 
+        margin: 10px 0; 
+        font-size: 16px; 
+        color: #444;
+        font-weight: 500;
+    }
+    
+    /* --- UPDATED BUTTON STYLE --- */
+    .btn-view { 
+        display: block; 
+        width: 80%;           /* Not too wide */
+        margin: 15px auto 0;  /* Centers the button horizontally */
+        text-align: center; 
+        background: var(--primary); /* Uses your Green theme */
+        color: white; 
+        padding: 10px 0;      /* Top/Bottom padding */
+        border-radius: 25px;  /* Fully curved corners */
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 4px 6px rgba(46, 139, 87, 0.2);
+    }
+    
+    .btn-view:hover {
+        background: var(--primary-hover);
+        transform: scale(1.05); /* Slight pop effect */
+    }
+</style>
+
+<div class="container">
+    <h2 class="text-center" style="color: var(--primary); margin-bottom: 30px;">Trending Customizables</h2>
+    
+    <div class="product-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <a href="/product/{{ product.id }}">
+                <img src="{{ product.image }}" class="p-img" alt="{{ product.name }}">
+                <div class="p-details">
+                    <div class="p-price">${{ product.price }}</div>
+                    <div class="p-name">{{ product.name }}</div>
+                    <span class="btn-view">Select to Customize</span>
+                </div>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

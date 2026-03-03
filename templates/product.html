@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .product-layout { display: flex; flex-wrap: wrap; gap: 40px; background: white; padding: 40px; border-radius: 10px; }
+    .image-section { flex: 1; min-width: 300px; }
+    .image-section img { width: 100%; border-radius: 10px; }
+    .details-section { flex: 1; min-width: 300px; }
+    .custom-box { border: 2px dashed var(--primary); padding: 20px; background: #fff8f0; border-radius: 10px; margin-top: 20px; }
+    .file-input { margin-top: 10px; }
+</style>
+
+<div class="container">
+    <div class="product-layout">
+        <div class="image-section">
+            <img src="{{ product.image }}" alt="{{ product.name }}">
+        </div>
+        <div class="details-section">
+            <h1>{{ product.name }}</h1>
+            <h2 style="color: var(--primary);">${{ product.price }}</h2>
+            <p>{{ product.desc }}</p>
+
+            <form action="/customize" method="POST" enctype="multipart/form-data">
+                <div class="custom-box">
+                    <h3>🎨 Customize Your Item</h3>
+                    
+                    <div class="form-group">
+                        <label>Add Text (Optional):</label>
+                        <input type="text" name="custom_text" placeholder="e.g. Happy Birthday John">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Logo/Image (Optional):</label>
+                        <input type="file" name="custom_image" class="file-input" accept="image/*">
+                    </div>
+
+                    <p style="font-size: 12px; color: #666;">
+                        *If you are not logged in, you will be redirected to Login/Signup when you click the button below.
+                    </p>
+
+                    <button type="submit" class="btn-submit">Customize & Add to Cart</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
